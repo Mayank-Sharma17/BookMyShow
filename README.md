@@ -155,6 +155,7 @@ BookMyShow/
 │   │   ├── repository/    # Spring Data repositories
 │   │   └── service/       # Business logic and custom exceptions
 │   ├── src/main/resources/
+│   ├── .env.example   # Template for local credentials
 │   └── pom.xml
 └── BookMyShowFE/
     ├── index.html
@@ -168,7 +169,7 @@ BookMyShow/
 
 - JDK 21
 - MySQL 8
-- Python 3 (or any static file server)
+- A static file server (VS Code Live Server or IntelliJ IDEA's built-in server)
 
 ### 1. Clone
 
@@ -179,18 +180,12 @@ cd BookMyShow
 
 ### 2. Configure the database
 
-Set your own credentials as environment variables. They override `application.properties`.
+Copy the example file, then set your MySQL username and password in `.env`. Git ignores this file.
 
 ```bash
-# macOS / Linux
-export SPRING_DATASOURCE_USERNAME=root
-export SPRING_DATASOURCE_PASSWORD=your_password
-```
-
-```powershell
-# Windows PowerShell
-$env:SPRING_DATASOURCE_USERNAME="root"
-$env:SPRING_DATASOURCE_PASSWORD="your_password"
+cd BookMyShowBE
+cp .env.example .env
+cd ..
 ```
 
 ### 3. Run the backend
@@ -208,14 +203,10 @@ After the first run, execute the SQL seed file in `BookMyShowBE/src/main/resourc
 
 ### 5. Run the frontend
 
-In a second terminal, from the repository root:
+Serve the `BookMyShowFE` folder:
 
-```bash
-cd BookMyShowFE
-python -m http.server 5500    # Windows: py -m http.server 5500
-```
-
-Open `http://localhost:5500`.
+- **VS Code:** right-click `index.html` and choose **Open with Live Server**.
+- **IntelliJ IDEA:** open `index.html` and click a browser icon at the top right of the editor.
 
 ## API Reference
 

@@ -1,23 +1,18 @@
 # Showtime UI
 
-A plain HTML, CSS, and JavaScript frontend for the BookMyShow-style Spring Boot API in `../bookmyshow-app`.
+A plain HTML, CSS and JavaScript frontend for the Spring Boot API in `../BookMyShowBE`.
 
 ## Run
 
-Start the backend first:
+1. Start the backend from the repository root:
 
-```powershell
-Set-Location ..\bookmyshow-app
-mvn spring-boot:run
-```
+   ```bash
+   cd BookMyShowBE
+   ./mvnw spring-boot:run    # Windows: .\mvnw.cmd spring-boot:run
+   ```
 
-Then serve this folder with any static file server. For example:
+2. Serve the `BookMyShowFE` folder with any static server:
+   - **VS Code:** right-click `index.html` → **Open with Live Server** (needs the Live Server extension).
+   - **IntelliJ IDEA:** open `index.html` and click a browser icon at the top right of the editor.
 
-```powershell
-Set-Location ..\bookmyshow-ui
-py -m http.server 5500
-```
-
-Open http://localhost:5500.
-
-The UI expects the API at `http://localhost:8080/api/v1`. The backend must allow requests from the static server origin during local development.
+The UI expects the API at `http://localhost:8080/api/v1`.
